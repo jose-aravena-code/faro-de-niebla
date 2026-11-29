@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14122b" />
+  <title>Faro de Niebla</title>
+</head>
+<body>
+  <canvas id="game" aria-label="Isla del faro"></canvas>
+
+  <div id="hud" class="hud" hidden>
+    <div class="hud-left">
+      <div class="phase"><span id="phaseIcon">☀️</span> <b id="phaseLabel">Día 1</b> <span id="phaseTime" class="muted">45 s</span></div>
+      <div class="bar-row"><span class="lbl">Faro</span><div class="bar"><i id="barLighthouse" class="fill gold"></i></div></div>
+      <div class="bar-row"><span class="lbl">Farera</span><div class="bar"><i id="barHero" class="fill red"></i></div></div>
+      <div class="bar-row"><span class="lbl">Nivel <b id="lvl">1</b></span><div class="bar"><i id="barXp" class="fill ember"></i></div></div>
+    </div>
+    <div class="hud-right">
+      <div class="res">🪵 <b id="wood">0</b></div>
+      <button id="btnPause" class="icon-btn" type="button" aria-label="Pausa">⏸</button>
+    </div>
+  </div>
+  <div id="hint" class="hint" hidden></div>
+
+  <div id="buildMenu" class="sheet" hidden>
+    <h2 id="buildTitle">Construir</h2>
+    <div class="sheet-buttons" id="buildButtons"></div>
+    <button class="btn ghost" id="buildCancel" type="button">Cancelar</button>
+  </div>
+
+  <div id="choice" class="modal" hidden>
+    <div class="card">
+      <h2>¡Subiste de nivel!</h2>
+      <p class="muted">Elige una mejora</p>
+      <div id="choiceButtons" class="choices"></div>
+    </div>
+  </div>
+
+  <div id="pauseMenu" class="modal" hidden>
+    <div class="card">
+      <h2>Pausa</h2>
+      <button class="btn" id="btnResume" type="button">Continuar</button>
+      <button class="btn ghost" id="btnRestart" type="button">Reiniciar partida</button>
+    </div>
+  </div>
+
+  <div id="endMenu" class="modal" hidden>
+    <div class="card">
+      <h2 id="endTitle">Victoria</h2>
+      <p id="endText" class="muted"></p>
+      <button class="btn" id="btnAgain" type="button">Jugar de nuevo</button>
+    </div>
+  </div>
+
+  <div id="startMenu" class="modal">
+    <div class="card">
+      <h1>Faro de Niebla</h1>
+      <p>Eres la última farera de la isla. <b>De día</b>, sal de la luz a buscar madera y construye defensas. <b>De noche</b>, la niebla trae criaturas: recoge sus brasas para mejorar y no dejes que el faro se apague.</p>
+      <p class="muted">Sobrevive 3 noches. Moverse: WASD o flechas · en el celular, arrastra el dedo. Toca los espacios junto al faro para construir (solo de día).</p>
+      <button class="btn" id="btnStart" type="button">Jugar</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

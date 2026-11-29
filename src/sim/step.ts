@@ -110,7 +110,7 @@ function updatePhase(w: World): void {
     // amanecer: la niebla se retira con sus criaturas y los árboles vuelven a dar madera
     w.phase = 'day'; w.phaseT = 0; w.night++;
     w.enemies = []; w.bolts = []; w.warnings = []; w.embers = [];
-    for (const t of w.trees) t.wood = t.maxWood;
+    for (const t of w.trees) t.wood = Math.min(t.maxWood, t.wood + C.wood.regrowPerDawn);
     w.events.push({ type: 'dawn' });
   }
 }

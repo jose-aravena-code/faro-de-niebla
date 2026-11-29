@@ -30,7 +30,7 @@ export const CONFIG = {
     dayRegenInLight: 6,
     /** Tiempo de invulnerabilidad tras recibir un golpe. */
     hurtCooldown: 0.5,
-    gatherSeconds: 0.55,
+    gatherSeconds: 0.8,
     gatherRange: 34,
     pickupMagnet: 60,
   },
@@ -50,8 +50,10 @@ export const CONFIG = {
   },
 
   wood: {
-    trees: 22,
+    trees: 18,
     woodPerTree: 3,
+    /** Madera que recupera cada árbol al amanecer. */
+    regrowPerDawn: 1,
     /** Los árboles aparecen fuera de la luz, entre estas distancias del faro. */
     minDistance: 380,
     maxDistance: 680,
@@ -63,14 +65,14 @@ export const CONFIG = {
   },
 
   towers: {
-    brasero: { name: 'Brasero', cost: 6, hp: 130, range: 95, damage: 7, interval: 0.6, radius: 18 },
-    ballesta: { name: 'Ballesta', cost: 10, hp: 110, range: 280, damage: 22, interval: 1.0, radius: 18, boltSpeed: 620 },
+    brasero: { name: 'Brasero', cost: 8, hp: 130, range: 95, damage: 6, interval: 0.6, radius: 18 },
+    ballesta: { name: 'Ballesta', cost: 13, hp: 110, range: 280, damage: 19, interval: 1.0, radius: 18, boltSpeed: 620 },
     /** Madera por cada 25 % de vida reparada (se redondea hacia arriba). */
     repairCostPerQuarter: 1,
   },
 
   enemies: {
-    nieblin: { name: 'Nieblín', hp: 18, speed: 88, radius: 10, damage: 7, attackInterval: 1.0, emberChance: 0.65, embers: 1 },
+    nieblin: { name: 'Nieblín', hp: 22, speed: 88, radius: 10, damage: 7, attackInterval: 1.0, emberChance: 0.65, embers: 1 },
     cangrejo: { name: 'Cangrejo de sal', hp: 95, speed: 40, radius: 17, damage: 16, attackInterval: 1.0, emberChance: 1, embers: 3 },
   },
 
@@ -79,9 +81,9 @@ export const CONFIG = {
     warningSeconds: 3,
     /** Por noche: cada cuánto llega una oleada, cuántas direcciones y qué trae cada una. */
     nights: [
-      { interval: 15, directions: 1, nieblin: 7, cangrejo: 0 },
-      { interval: 13, directions: 2, nieblin: 7, cangrejo: 1 },
-      { interval: 11, directions: 2, nieblin: 9, cangrejo: 2 },
+      { interval: 14, directions: 1, nieblin: 8, cangrejo: 0 },
+      { interval: 11, directions: 2, nieblin: 15, cangrejo: 2 },
+      { interval: 10, directions: 3, nieblin: 19, cangrejo: 4 },
     ],
     spawnSpread: 70,
   },
@@ -99,7 +101,7 @@ export const CONFIG = {
   },
 
   upgrades: {
-    damage: { label: 'Destello más fuerte', desc: '+25 % de daño de la heroína', step: 0.25, max: 5 },
+    damage: { label: 'Destello más fuerte', desc: '+20 % de daño de la heroína', step: 0.2, max: 4 },
     range: { label: 'Farol más grande', desc: '+15 % de alcance de ataque', step: 0.15, max: 4 },
     speed: { label: 'Pasos ligeros', desc: '+12 % de velocidad de movimiento', step: 0.12, max: 4 },
     towerRate: { label: 'Mecanismos aceitados', desc: '+15 % de cadencia de las torres', step: 0.15, max: 4 },
